@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+
+# Node
+node_modules/
+frontend/build/
+
+# Data & uploads (ephemeral on Railway - created at build time)
+backend/data/*.json
+backend/uploads/images/*
+backend/uploads/videos/*
+!backend/data/.gitkeep
+!backend/uploads/images/.gitkeep
+!backend/uploads/videos/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

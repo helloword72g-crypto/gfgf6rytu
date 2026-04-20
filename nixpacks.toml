@@ -1,0 +1,19 @@
+[phases.setup]
+nixPkgs = ["python311", "nodejs_20", "npm-9_x"]
+
+[phases.install]
+cmds = [
+  "cd frontend && npm install --legacy-peer-deps",
+  "pip install -r backend/requirements.txt"
+]
+
+[phases.build]
+cmds = [
+  "cd frontend && npm run build",
+  "rm -rf backend/static",
+  "cp -r frontend/build backend/static",
+  "mkdir -p backend/uploads/images backend/uploads/videos backend/data"
+]
+
+[start]
+cmd = "cd backend && gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
